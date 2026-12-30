@@ -66,9 +66,10 @@ owner-routed gap sheet. One payment, key checked offline, no account.</p>
   <div><label for="licKey">Licence key</label>
   <input type="text" id="licKey" placeholder="AL-XXXX-XXXX-XXXX-XXXX"></div>
 </div>
-<div class="cta-row"><button class="btn" id="unlockBtn" type="button">Unlock premium</button>
+<div class="cta-row"><button class="btn ghost" id="showUpgradePrice" type="button">See premium price and how to buy</button><button class="btn" id="unlockBtn" type="button">Unlock premium</button>
 <span class="small" id="licStatus"></span></div>
 
+<dialog id="upgradeModal" aria-labelledby="upgradeTitle"><div id="upgradeModalBody"></div><form method="dialog"><button class="btn ghost">Close</button></form></dialog>
 <footer>AnswerLedger · <a href="index.html">About</a> · Your library is a file you own — keep it in git.</footer>
 </div>
 

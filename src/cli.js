@@ -63,7 +63,7 @@ function main() {
     const inFile = arg('in', '');
     if (!inFile) { console.error('missing --in <questionnaire.csv|.txt|.json>'); process.exit(2); }
     if (cmd === 'gaps' && !isPremium) {
-      console.error('The owner-routed gap sheet is a premium feature. The fill output already lists every gap inline.');
+      console.error('The owner-routed gap sheet is a premium feature: $39 one-time. Email elugam.labs@gmail.com for payment instructions (UPI settles to bank); activate with --name and --license. The fill output already lists every gap inline.');
       process.exit(3);
     }
     const lib = readLibrary();
@@ -84,7 +84,7 @@ function main() {
 
   if (cmd === 'audit') {
     if (!isPremium) {
-      console.error('Library audit (stale answers, contradictions, expiring evidence, near-duplicates) is a premium feature.');
+      console.error('Library audit (stale answers, contradictions, expiring evidence, near-duplicates) is a premium feature: $39 one-time. Email elugam.labs@gmail.com for payment instructions (UPI settles to bank); activate with --name and --license.');
       process.exit(3);
     }
     const audit = engine.auditLibrary(readLibrary(), { now: arg('now') });

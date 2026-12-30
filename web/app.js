@@ -14,6 +14,15 @@
     $('licName').value = localStorage.getItem('al-name') || '';
     $('licKey').value = localStorage.getItem('al-key') || '';
   }
+  function showUpgrade(reason) {
+    var m = $('upgradeModal');
+    $('upgradeModalBody').innerHTML = '<h2 id="upgradeTitle">Premium — $39 one-time</h2>' +
+      '<p>' + esc(reason || 'You hit a premium feature.') + '</p>' +
+      '<p>Pay once, no subscription. Email <a href="mailto:elugam.labs@gmail.com?subject=AnswerLedger%20premium">elugam.labs@gmail.com</a> ' +
+      'and we will send payment instructions. UPI payment settles to our bank account. ' +
+      'After payment is confirmed, you get a licence key tied to your email — enter that email and key in the Premium section to activate.</p>';
+    if (m.showModal) m.showModal(); else m.setAttribute('open', '');
+  }
   function error(msg) {
     var box = $('error');
     box.hidden = !msg;
@@ -58,7 +67,7 @@
       var usable = isPremium ? input.library
         : input.library.slice(0, window.AnswerLedger.FREE_LIMITS.libraryEntries);
       lastReport = window.AnswerLedger.fill(input.questions, usable, { premium: isPremium });
-      render(lastReport, input.library.length - usable.length);
+      render(lastReport, input.library.length - usable.length); if (lastReport.locked) showUpgrade('Free plan held back ' + lastReport.locked + ' question(s). Premium processes the whole questionnaire.');
     } catch (e) { error(e.message); }
   });
 
@@ -94,7 +103,7 @@
     try {
       error('');
       if (!premium()) {
-        $('auditOut').innerHTML = '<div class="notice">The library audit is a premium feature. ' +
+        showUpgrade('The library audit is a premium feature.'); $('auditOut').innerHTML = '<div class="notice">The library audit is a premium feature. ' +
           'It checks for stale answers, contradictions between entries, conflicting numbers, ' +
           'expiring evidence and near-duplicates.</div>';
         return;
@@ -117,7 +126,7 @@
       if (!lastReport) return;
       var kind = btn.getAttribute('data-export');
       if (kind === 'gaps' && !premium()) {
-        error('The owner-routed gap sheet is a premium feature. Gaps are already listed inline above.');
+        showUpgrade('The owner-routed gap sheet is a premium feature.'); error('The owner-routed gap sheet is a premium feature. Gaps are already listed inline above.');
         return;
       }
       var content = kind === 'md' ? window.AnswerLedger.toMarkdown(lastReport)
@@ -145,5 +154,6 @@
     showLicence();
   });
 
+  $('showUpgradePrice').addEventListener('click', function () { showUpgrade('Premium removes the free limits and adds the library audit and gap sheet.'); });
   showLicence();
 })();
