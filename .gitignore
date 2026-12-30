@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+# personal libraries and buyer questionnaires never belong in the repo
+/library.json
+/*-questionnaire.csv
+/draft*.md

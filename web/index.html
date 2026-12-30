@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnswerLedger — security questionnaires, answered from your own approved library</title>
+<meta name="description" content="A local-first tool that drafts answers to enterprise security questionnaires from answers you already approved. Flags stale, contradictory and missing answers instead of inventing new ones.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Answer<span>Ledger</span></div>
+  <nav><a href="#how">How it works</a><a href="#plans">Free vs premium</a><a href="app.html">Open the tool</a></nav>
+</header>
+
+<h1>The deal is agreed. Then procurement sends 180 security questions.</h1>
+<p class="lede">Most of those questions are ones you have answered before — encryption, MFA,
+backups, subprocessors, retention. AnswerLedger keeps your approved answers in one library
+and drafts the next questionnaire from it in seconds, on your own machine. What it cannot
+match, it says so, and tells you whose desk it belongs on.</p>
+
+<div class="cta-row">
+  <a class="btn" href="app.html">Try it with the sample questionnaire</a>
+  <a class="btn ghost" href="#how">See how it works</a>
+</div>
+<p class="small">Free to download and use. Premium is a one-time payment — buy it once, keep it.
+No account, no upload: your answers never leave your computer.</p>
+
+<h2>Why not just paste it into a chatbot?</h2>
+<div class="cols">
+  <div class="card"><h3>It cannot invent an answer</h3>
+  <p>Matching is plain text matching against your library. If there is no approved answer
+  for the insurance question, you get a gap — not a confident paragraph you would have to
+  stand behind in a contract.</p></div>
+  <div class="card"><h3>Your security answers stay home</h3>
+  <p>A questionnaire response is a map of your defences. AnswerLedger runs entirely in your
+  browser or terminal. There is no server to breach and nothing to sign a DPA for.</p></div>
+  <div class="card"><h3>It catches the embarrassing stuff</h3>
+  <p>Two entries that disagree on retention. A pen-test summary that expired last quarter.
+  An answer nobody has reviewed in a year. Buyers notice inconsistencies; better you notice first.</p></div>
+</div>
+
+<h2 id="how">How it works</h2>
+<ol class="steps">
+  <li><strong>Keep one library.</strong> A JSON file of approved answers, each with its topic,
+  evidence link, owner and last-reviewed date. Start from the sample library and edit it.</li>
+  <li><strong>Drop in the questionnaire.</strong> CSV, TSV, JSON or pasted text — whatever the
+  buyer sent. Buyer wording varies (“2FA”, “pen test”, “sub-processors”), so common spellings
+  are folded together before matching.</li>
+  <li><strong>Review three piles.</strong> <em>Ready</em> matches you can send,
+  <em>review</em> matches worth a glance, and <em>gaps</em> routed to an owner.
+  Questions about breaches, lawsuits or insurance always demand a human sign-off.</li>
+  <li><strong>Export and paste back.</strong> Markdown for reading, CSV for the buyer's
+  spreadsheet, JSON for your own scripts.</li>
+</ol>
+<pre><code>node src/cli.js fill --library library.json --in buyer-questionnaire.csv --out draft.md
+# 22/22 questions processed · 17 ready · 3 review · 2 gaps · 91% covered</code></pre>
+
+<h2 id="plans">Free vs premium</h2>
+<table>
+  <tr><th></th><th>Free</th><th>Premium (one-time)</th></tr>
+  <tr><td>Questions per questionnaire</td><td>First 25</td><td class="yes">Unlimited</td></tr>
+  <tr><td>Answer library size</td><td>60 entries</td><td class="yes">Unlimited</td></tr>
+  <tr><td>Draft export (Markdown / CSV / JSON)</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+  <tr><td>Stale, draft and expiring-evidence flags</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+  <tr><td>Library audit: contradictions, conflicting numbers, near-duplicates</td><td class="no">—</td><td class="yes">Yes</td></tr>
+  <tr><td>Owner-routed gap sheet to send your team</td><td class="no">—</td><td class="yes">Yes</td></tr>
+  <tr><td>Works offline, no account</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+</table>
+<p class="small">Premium is a licence key tied to your email, checked offline.
+One payment, no renewal, and the free version keeps working either way.</p>
+
+<h2>Questions people ask</h2>
+<details><summary>Does it write answers for me?</summary>
+<p>No, deliberately. It reuses answers a human on your team already approved, with the
+evidence and review date attached. New questions become gaps for an owner to answer once —
+then they are in the library for every buyer after that.</p></details>
+<details><summary>What formats does the questionnaire need to be in?</summary>
+<p>CSV or TSV with a question column, a JSON array, or plain text with one question per line.
+If the buyer sent an Excel file, save the sheet as CSV first.</p></details>
+<details><summary>Is this compliance advice?</summary>
+<p>No. It is a drafting and bookkeeping tool. What you claim to a buyer is still your call,
+and the flags exist to make sure a person makes it.</p></details>
+<details><summary>Where does my data go?</summary>
+<p>Nowhere. The web version runs in your browser tab; the CLI runs in your terminal.
+Your library is a file you own and can version in git.</p></details>
+
+<footer>AnswerLedger · Built for small teams who sell to big companies ·
+<a href="app.html">Open the tool</a></footer>
+</div>
+</body>
+</html>

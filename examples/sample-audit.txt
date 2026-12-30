@@ -1,0 +1,8 @@
+Library audit — 22 entries, 6 issue(s)
+
+- [privacy] RETENTION: answer-stale  (owner: Privacy / Legal)
+- [privacy] DELETION: answer-stale  (owner: Privacy / Legal)
+- [people] TRAINING: answer-stale  (owner: People ops)
+- [people] BACKGROUND: answer-stale  (owner: People ops)
+- [access-control] PASSWORD: draft-answer  (owner: IT / Identity)
+- [access-control] PASSWORD: answer-stale  (owner: IT / Identity)

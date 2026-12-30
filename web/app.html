@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnswerLedger — fill a questionnaire</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Answer<span>Ledger</span></div>
+  <nav><a href="index.html">About</a><a href="#unlock">Premium</a></nav>
+</header>
+
+<h1 style="font-size:30px">Fill a questionnaire</h1>
+<p class="lede" style="font-size:16px">Everything on this page runs in your browser.
+Nothing you paste here is sent anywhere.</p>
+
+<div class="cta-row">
+  <button class="btn" id="sampleBtn" type="button">Load the sample</button>
+  <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+</div>
+
+<div class="grid2">
+  <div>
+    <label for="library">Your answer library (JSON)</label>
+    <textarea id="library" rows="14" spellcheck="false"
+      placeholder='{"entries":[{"id":"MFA","topic":"access-control","question":"Do you enforce MFA?","answer":"Yes. ...","evidence":"security/access-policy.pdf","owner":"IT","reviewedAt":"2026-10-02"}]}'></textarea>
+    <p class="small"><input type="file" id="libraryFile" accept=".json"> or paste above</p>
+  </div>
+  <div>
+    <label for="questionnaire">Buyer questionnaire (CSV, TSV, JSON or one question per line)</label>
+    <textarea id="questionnaire" rows="14" spellcheck="false"
+      placeholder="id,section,question&#10;1.1,Access control,Is MFA enforced for administrators?"></textarea>
+    <p class="small"><input type="file" id="questionnaireFile" accept=".csv,.tsv,.txt,.json"> or paste above</p>
+  </div>
+</div>
+
+<div class="cta-row">
+  <button class="btn" id="fillBtn" type="button">Draft answers</button>
+  <button class="btn ghost" id="auditBtn" type="button">Audit my library (premium)</button>
+</div>
+<div id="error" class="notice" hidden></div>
+
+<div id="output" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="cta-row">
+    <button class="btn ghost" data-export="md" type="button">Download Markdown</button>
+    <button class="btn ghost" data-export="csv" type="button">Download CSV</button>
+    <button class="btn ghost" data-export="json" type="button">Download JSON</button>
+    <button class="btn ghost" data-export="gaps" type="button">Gap sheet (premium)</button>
+  </div>
+  <div id="results"></div>
+</div>
+
+<div id="auditOut"></div>
+
+<h2 id="unlock">Premium</h2>
+<p>Free covers the first 25 questions and a 60-entry library — enough for a SIG Lite
+from a small buyer. Premium removes both limits and adds the library audit and the
+owner-routed gap sheet. One payment, key checked offline, no account.</p>
+<div class="grid2">
+  <div><label for="licName">Email used at checkout</label>
+  <input type="text" id="licName" autocomplete="email" placeholder="you@company.com"></div>
+  <div><label for="licKey">Licence key</label>
+  <input type="text" id="licKey" placeholder="AL-XXXX-XXXX-XXXX-XXXX"></div>
+</div>
+<div class="cta-row"><button class="btn" id="unlockBtn" type="button">Unlock premium</button>
+<span class="small" id="licStatus"></span></div>
+
+<footer>AnswerLedger · <a href="index.html">About</a> · Your library is a file you own — keep it in git.</footer>
+</div>
+
+<script src="../src/engine.js"></script>
+<script src="../src/license.js"></script>
+<script src="sample-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
